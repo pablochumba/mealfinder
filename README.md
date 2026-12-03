@@ -4,12 +4,14 @@ MealFinder is an individual BYU–Idaho WDD 330 final project. It will help home
 
 ## Run locally
 
-Use Node.js 20.19 or later in the 20.x series, or Node.js 22.12 or later. From the MealFinder folder, run:
+Use Node.js 20.19+ in the 20.x series, 22.13+ in the 22.x series, or 24 and later. From the MealFinder folder, run:
 
 ```sh
 npm ci
 npm run dev
 ```
+
+Run `npm run format` to format the source, `npm run format:check` to verify formatting, and `npm run lint` to check JavaScript before committing.
 
 Open the URL Vite prints. Search is the home page, Favorites is in the header, and the Recipe Details shell is available at /recipe.html.
 
