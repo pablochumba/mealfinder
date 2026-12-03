@@ -1,0 +1,53 @@
+:root {
+  --green: #245c3b;
+  --orange: #f28c28;
+  --white: #ffffff;
+  --charcoal: #252d27;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--charcoal);
+  background-color: var(--white);
+}
+
+body {
+  margin: 0;
+}
+
+header,
+main {
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--green);
+  color: var(--white);
+}
+
+header a {
+  color: inherit;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 50%;
+  background-color: var(--white);
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+main a {
+  color: var(--green);
+}
