@@ -3,26 +3,154 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Recipe Details | MealFinder</title>
+    <meta
+      name="description"
+      content="Preview a recipe with ingredients, cooking instructions, and the MealFinder nutrition panel."
+    />
+    <meta name="author" content="Pablo Nicolás Chumba Pérez" />
+    <title>Tomato Shakshuka | MealFinder</title>
+    <link rel="icon" type="image/png" href="./assets/mealfinder-logo.png" />
     <link rel="stylesheet" href="./css/styles.css" />
     <script type="module" src="./js/recipe.js"></script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="./index.html">
-        <img src="./assets/mealfinder-logo.png" alt="" width="40" height="40" />
-        MealFinder
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html">Search</a>
-        <a href="./favorites.html">Favorites</a>
-      </nav>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header-inner content-width">
+        <a class="brand" href="./index.html">
+          <img
+            src="./assets/mealfinder-logo.png"
+            alt=""
+            width="44"
+            height="44"
+          />
+          MealFinder
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Search</a>
+          <a href="./favorites.html">Favorites</a>
+        </nav>
+      </div>
     </header>
-
-    <main>
-      <a href="./index.html">Back to results</a>
-      <h1>Recipe details</h1>
-      <p>Recipe details will be available in a later stage.</p>
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="content-width page recipe-layout"
+    >
+      <a class="back-link" href="./index.html"
+        ><span aria-hidden="true">‹</span> Back to results</a
+      >
+      <div class="recipe-heading">
+        <h1>Tomato shakshuka</h1>
+        <p class="preview-note" id="recipe-preview">
+          Sample recipe. Saving and nutrition are disabled.
+        </p>
+      </div>
+      <img
+        class="food-photo recipe-photo"
+        src="./assets/sample-shakshuka.webp"
+        alt="Eggs and fresh herbs in a skillet of tomato sauce"
+        width="640"
+        height="480"
+      />
+      <div class="recipe-save">
+        <button
+          type="button"
+          class="button button-secondary"
+          aria-describedby="recipe-preview"
+          disabled
+        >
+          Save to Favorites
+        </button>
+      </div>
+      <div class="recipe-information">
+        <h2 class="ingredients-heading" id="ingredients-heading">
+          Ingredients
+        </h2>
+        <div class="selected-ingredient">
+          <button
+            class="ingredient-row"
+            type="button"
+            aria-controls="nutrition-panel"
+            disabled
+          >
+            <span>2 eggs</span><span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <section
+          class="nutrition-panel"
+          id="nutrition-panel"
+          aria-labelledby="nutrition-heading"
+        >
+          <h2 id="nutrition-heading">Ingredient nutrition</h2>
+          <p class="nutrition-description">
+            USDA food description unavailable in this preview.
+          </p>
+          <div class="grams-field">
+            <label for="grams">Grams</label>
+            <input
+              id="grams"
+              type="number"
+              min="1"
+              value="100"
+              aria-describedby="recipe-preview"
+              disabled
+            />
+          </div>
+          <dl class="nutrient-list">
+            <div>
+              <dt>Calories</dt>
+              <dd>
+                <span aria-hidden="true">—</span
+                ><span class="visually-hidden">Unavailable</span> kcal
+              </dd>
+            </div>
+            <div>
+              <dt>Protein</dt>
+              <dd>
+                <span aria-hidden="true">—</span
+                ><span class="visually-hidden">Unavailable</span> g
+              </dd>
+            </div>
+            <div>
+              <dt>Fat</dt>
+              <dd>
+                <span aria-hidden="true">—</span
+                ><span class="visually-hidden">Unavailable</span> g
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <ul class="other-ingredients" aria-label="Additional ingredients">
+          <li>
+            <button class="ingredient-row" type="button" disabled>
+              <span>1 cup crushed tomatoes</span
+              ><span aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button class="ingredient-row" type="button" disabled>
+              <span>1 tbsp olive oil</span><span aria-hidden="true">›</span>
+            </button>
+          </li>
+        </ul>
+        <section
+          class="recipe-instructions"
+          aria-labelledby="instructions-heading"
+        >
+          <h2 id="instructions-heading">Instructions</h2>
+          <ol>
+            <li>
+              Heat the olive oil in a skillet and add the crushed tomatoes.
+              Simmer until the sauce thickens slightly.
+            </li>
+            <li>
+              Make two wells in the sauce and crack an egg into each one. Cover
+              and cook until the eggs are set.
+            </li>
+          </ol>
+        </section>
+      </div>
     </main>
   </body>
 </html>

@@ -3,25 +3,113 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Favorites | MealFinder</title>
+    <meta
+      name="description"
+      content="Preview the MealFinder favorites page and its saved recipe cards."
+    />
+    <meta name="author" content="Pablo Nicolás Chumba Pérez" />
+    <title>My Favorites | MealFinder</title>
+    <link rel="icon" type="image/png" href="./assets/mealfinder-logo.png" />
     <link rel="stylesheet" href="./css/styles.css" />
     <script type="module" src="./js/favorites.js"></script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="./index.html">
-        <img src="./assets/mealfinder-logo.png" alt="" width="40" height="40" />
-        MealFinder
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html">Search</a>
-        <a href="./favorites.html" aria-current="page">Favorites</a>
-      </nav>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header-inner content-width">
+        <a class="brand" href="./index.html">
+          <img
+            src="./assets/mealfinder-logo.png"
+            alt=""
+            width="44"
+            height="44"
+          />
+          MealFinder
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./index.html">Search</a>
+          <a href="./favorites.html" aria-current="page">Favorites</a>
+        </nav>
+      </div>
     </header>
-
-    <main>
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="content-width page favorites-layout"
+    >
       <h1>My favorites</h1>
-      <p>Saving recipes will be available in a later stage.</p>
+      <p class="page-intro" id="favorites-preview">
+        Sample saved recipes. Removing recipes is disabled.
+      </p>
+      <div
+        class="card-grid favorites-grid"
+        aria-describedby="favorites-preview"
+      >
+        <article class="recipe-card favorite-card">
+          <img
+            class="food-photo"
+            src="./assets/sample-shakshuka.webp"
+            alt="Eggs and fresh herbs in a skillet of tomato sauce"
+            width="640"
+            height="480"
+          />
+          <div class="card-body">
+            <h2>Tomato shakshuka</h2>
+            <div class="card-actions">
+              <a
+                class="button"
+                href="./recipe.html"
+                aria-label="Open recipe: Tomato shakshuka"
+                >Open recipe</a
+              >
+              <button type="button" class="button button-secondary" disabled>
+                Remove
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card favorite-card">
+          <img
+            class="food-photo"
+            src="./assets/sample-toast.webp"
+            alt="Poached eggs and avocado on toast"
+            width="640"
+            height="480"
+          />
+          <div class="card-body">
+            <h2>Avocado egg toast</h2>
+            <div class="card-actions">
+              <button type="button" class="button" disabled>Open recipe</button>
+              <button type="button" class="button button-secondary" disabled>
+                Remove
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card favorite-card">
+          <img
+            class="food-photo"
+            src="./assets/sample-omelette.webp"
+            loading="lazy"
+            alt="Omelette with vegetables in a dark skillet"
+            width="640"
+            height="480"
+          />
+          <div class="card-body">
+            <h2>Skillet omelette</h2>
+            <div class="card-actions">
+              <button type="button" class="button" disabled>Open recipe</button>
+              <button type="button" class="button button-secondary" disabled>
+                Remove
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="favorites-empty" id="favorites-empty" role="status" hidden>
+        You haven’t saved any recipes yet.
+        <a href="./index.html">Find a recipe</a>
+      </p>
     </main>
   </body>
 </html>
