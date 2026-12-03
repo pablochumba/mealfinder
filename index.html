@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Preview MealFinder's ingredient search and recipe results layout."
+      content="Find recipes with an ingredient you already have using MealFinder."
     />
     <meta name="author" content="Pablo Nicolás Chumba Pérez" />
     <title>Recipe Search | MealFinder</title>
@@ -40,34 +40,23 @@
       <section class="search-controls" aria-labelledby="search-heading">
         <h1 id="search-heading">What can I cook today?</h1>
         <p class="page-intro">Start with one ingredient.</p>
-        <form class="ingredient-form" aria-describedby="search-preview">
+        <form class="ingredient-form">
           <label for="ingredient">Ingredient</label>
           <input
             id="ingredient"
             name="ingredient"
             type="search"
-            value="Egg"
-            disabled
+            placeholder="e.g., chicken or egg"
           />
           <div class="search-actions">
-            <button class="button" type="submit" disabled>Search</button>
+            <button class="button" type="submit">Search</button>
             <button class="button button-secondary" type="button" disabled>
               Surprise me
             </button>
           </div>
         </form>
         <p class="preview-note" id="search-preview">
-          Interface preview. Search, name filtering, and Surprise me are
-          disabled.
-        </p>
-        <p class="search-status" id="search-loading" role="status" hidden>
-          Looking for recipes…
-        </p>
-        <p class="search-status" id="search-empty" role="status" hidden>
-          No recipes found. Try another ingredient.
-        </p>
-        <p class="search-status" id="search-error" role="alert" hidden>
-          Recipes couldn’t load. Please try again.
+          Surprise me and name filtering will be available in Week 6.
         </p>
       </section>
       <section class="search-results" aria-labelledby="results-heading">
@@ -81,67 +70,19 @@
             disabled
           />
         </div>
-        <div class="section-heading">
-          <h2 id="results-heading">Sample recipes</h2>
-          <p>Open Tomato shakshuka to see the details layout.</p>
-        </div>
-        <div class="card-grid">
-          <article class="recipe-card">
-            <img
-              class="food-photo"
-              src="./assets/sample-shakshuka.webp"
-              alt="Eggs and fresh herbs in a skillet of tomato sauce"
-              width="640"
-              height="480"
-            />
-            <div class="card-body">
-              <h3>Tomato shakshuka</h3>
-              <div class="card-actions">
-                <a
-                  class="button"
-                  href="./recipe.html"
-                  aria-label="View recipe: Tomato shakshuka"
-                  >View recipe</a
-                >
-              </div>
-            </div>
-          </article>
-          <article class="recipe-card">
-            <img
-              class="food-photo"
-              src="./assets/sample-toast.webp"
-              alt="Poached eggs and avocado on toast"
-              width="640"
-              height="480"
-            />
-            <div class="card-body">
-              <h3>Avocado egg toast</h3>
-              <div class="card-actions">
-                <button type="button" class="button" disabled>
-                  View recipe
-                </button>
-              </div>
-            </div>
-          </article>
-          <article class="recipe-card">
-            <img
-              class="food-photo"
-              src="./assets/sample-omelette.webp"
-              loading="lazy"
-              alt="Omelette with vegetables in a dark skillet"
-              width="640"
-              height="480"
-            />
-            <div class="card-body">
-              <h3>Skillet omelette</h3>
-              <div class="card-actions">
-                <button type="button" class="button" disabled>
-                  View recipe
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
+        <h2 id="results-heading">Recipe results</h2>
+        <p
+          class="search-status"
+          id="search-status"
+          role="status"
+          aria-atomic="true"
+        >
+          Enter an ingredient to find recipes.
+        </p>
+        <div class="card-grid" id="recipe-results"></div>
+        <button class="button show-more" id="show-more" type="button" hidden>
+          Show more recipes
+        </button>
       </section>
     </main>
   </body>

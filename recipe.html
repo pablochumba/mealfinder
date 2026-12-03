@@ -8,7 +8,7 @@
       content="Preview a recipe with ingredients, cooking instructions, and the MealFinder nutrition panel."
     />
     <meta name="author" content="Pablo Nicolás Chumba Pérez" />
-    <title>Tomato Shakshuka | MealFinder</title>
+    <title>Recipe Details | MealFinder</title>
     <link rel="icon" type="image/png" href="./assets/mealfinder-logo.png" />
     <link rel="stylesheet" href="./css/styles.css" />
     <script type="module" src="./js/recipe.js"></script>
@@ -37,23 +37,28 @@
       tabindex="-1"
       class="content-width page recipe-layout"
     >
-      <a class="back-link" href="./index.html"
+      <a class="back-link" id="back-to-results" href="./index.html"
         ><span aria-hidden="true">‹</span> Back to results</a
       >
       <div class="recipe-heading">
-        <h1>Tomato shakshuka</h1>
-        <p class="preview-note" id="recipe-preview">
+        <h1 id="recipe-title">Recipe details</h1>
+        <p class="preview-note" id="recipe-pending">
+          Full recipe details will be available in Week 6.
+        </p>
+        <p class="preview-note" id="recipe-preview" data-recipe-preview hidden>
           Sample recipe. Saving and nutrition are disabled.
         </p>
       </div>
       <img
         class="food-photo recipe-photo"
+        data-recipe-preview
+        hidden
         src="./assets/sample-shakshuka.webp"
         alt="Eggs and fresh herbs in a skillet of tomato sauce"
         width="640"
         height="480"
       />
-      <div class="recipe-save">
+      <div class="recipe-save" data-recipe-preview hidden>
         <button
           type="button"
           class="button button-secondary"
@@ -63,7 +68,7 @@
           Save to Favorites
         </button>
       </div>
-      <div class="recipe-information">
+      <div class="recipe-information" data-recipe-preview hidden>
         <h2 class="ingredients-heading" id="ingredients-heading">
           Ingredients
         </h2>
