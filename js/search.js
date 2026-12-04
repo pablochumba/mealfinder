@@ -3,12 +3,14 @@ import { searchMealsByIngredient } from './meals.js';
 const batchSize = 12;
 const form = document.querySelector('.ingredient-form');
 const ingredientInput = document.querySelector('#ingredient');
+const nameFilter = document.querySelector('#recipe-filter');
 const status = document.querySelector('#search-status');
 const results = document.querySelector('#recipe-results');
 const showMore = document.querySelector('#show-more');
 
 let activeSearch;
 let meals = [];
+let filteredMeals = [];
 let shownCount = 0;
 let ingredient = '';
 
@@ -17,12 +19,18 @@ form.addEventListener('submit', async (event) => {
   activeSearch?.abort();
   activeSearch = null;
   meals = [];
+  filteredMeals = [];
   shownCount = 0;
+  nameFilter.disabled = true;
   results.replaceChildren();
   results.removeAttribute('aria-busy');
   showMore.hidden = true;
 
-  ingredient = ingredientInput.value.trim();
+  const nextIngredient = ingredientInput.value.trim();
+  if (nextIngredient.toLowerCase() !== ingredient.toLowerCase()) {
+    nameFilter.value = '';
+  }
+  ingredient = nextIngredient;
   if (!ingredient) {
     ingredientInput.setAttribute('aria-invalid', 'true');
     ingredientInput.setAttribute('aria-describedby', 'search-status');
@@ -58,7 +66,8 @@ form.addEventListener('submit', async (event) => {
       return;
     }
 
-    displayNextBatch();
+    nameFilter.disabled = false;
+    applyNameFilter();
   } catch {
     if (!controller.signal.aborted) {
       setStatus('Recipes couldn’t load. Please try again.', 'error');
@@ -71,6 +80,8 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+nameFilter.addEventListener('input', applyNameFilter);
+
 showMore.addEventListener('click', () => {
   const firstNewCard = shownCount;
   displayNextBatch();
@@ -82,17 +93,36 @@ function setStatus(message, state) {
   status.dataset.state = state;
 }
 
+function applyNameFilter() {
+  const query = nameFilter.value.trim();
+  const needle = query.toLowerCase();
+  filteredMeals = needle
+    ? meals.filter((meal) => meal.name.toLowerCase().includes(needle))
+    : meals;
+  shownCount = 0;
+  results.replaceChildren();
+
+  if (filteredMeals.length === 0) {
+    showMore.hidden = true;
+    setStatus(`No recipe names match “${query}”.`, 'filter-empty');
+    return;
+  }
+  displayNextBatch();
+}
+
 function displayNextBatch() {
-  const batch = meals.slice(shownCount, shownCount + batchSize);
+  const batch = filteredMeals.slice(shownCount, shownCount + batchSize);
   for (const meal of batch) {
     results.append(createCard(meal));
   }
 
   shownCount += batch.length;
-  showMore.hidden = shownCount >= meals.length;
-  const unit = meals.length === 1 ? 'recipe' : 'recipes';
+  showMore.hidden = shownCount >= filteredMeals.length;
+  const unit = filteredMeals.length === 1 ? 'recipe' : 'recipes';
+  const query = nameFilter.value.trim();
+  const match = query ? ` matching “${query}”` : '';
   setStatus(
-    `Showing ${shownCount} of ${meals.length} ${unit} for “${ingredient}”.`,
+    `Showing ${shownCount} of ${filteredMeals.length} ${unit} for “${ingredient}”${match}.`,
     'success',
   );
 }
@@ -130,6 +160,9 @@ function createCard(meal) {
   link.textContent = 'View recipe';
   link.setAttribute('aria-label', `View recipe: ${meal.name}`);
   const params = new URLSearchParams({ id: meal.id, ingredient });
+  if (nameFilter.value.trim()) {
+    params.set('name', nameFilter.value.trim());
+  }
   link.href = `./recipe.html?${params}`;
 
   actions.append(link);
@@ -145,10 +178,11 @@ function createPhotoPlaceholder() {
   return placeholder;
 }
 
-const previousIngredient = new URLSearchParams(window.location.search).get(
-  'ingredient',
-);
-if (previousIngredient?.trim()) {
-  ingredientInput.value = previousIngredient;
+const searchParams = new URLSearchParams(window.location.search);
+const previousIngredient = searchParams.get('ingredient')?.trim();
+if (previousIngredient) {
+  ingredient = previousIngredient;
+  ingredientInput.value = ingredient;
+  nameFilter.value = searchParams.get('name') ?? '';
   form.requestSubmit();
 }

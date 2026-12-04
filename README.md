@@ -41,6 +41,8 @@ A separate check of `lookup.php?i=53120` returned a `meals` array with one detai
 
 Search displays twelve results at a time and uses the small thumbnail variant. Recipe photos and search data come from [TheMealDB](https://www.themealdb.com/api.php).
 
+The name filter narrows the ingredient results already loaded, ignoring case. Clearing the filter restores all matches. **Back to results** also restores the name filter when opening a recipe from filtered results.
+
 ## USDA FoodData Central feasibility
 
 ### API checks

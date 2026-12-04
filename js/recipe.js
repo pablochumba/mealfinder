@@ -7,7 +7,12 @@ const backLink = document.querySelector('#back-to-results');
 const status = document.querySelector('#recipe-status');
 
 if (ingredient?.trim()) {
-  backLink.href = `./index.html?${new URLSearchParams({ ingredient })}`;
+  const searchParams = new URLSearchParams({ ingredient });
+  const nameFilter = params.get('name')?.trim();
+  if (nameFilter) {
+    searchParams.set('name', nameFilter);
+  }
+  backLink.href = `./index.html?${searchParams}`;
 } else {
   document.querySelector('#recipe-back-label').textContent = 'Back to search';
 }
