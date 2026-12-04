@@ -57,6 +57,15 @@ export async function getMealDetails(id) {
   };
 }
 
+export async function getRandomMealId(signal) {
+  const meals = await fetchMeals(new URL('random.php', mealsEndpoint), signal);
+  const id = meals[0]?.idMeal;
+  if (typeof id !== 'string' || !/^\d+$/.test(id)) {
+    throw new Error('TheMealDB did not return a random recipe ID.');
+  }
+  return id;
+}
+
 async function fetchMeals(url, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) {

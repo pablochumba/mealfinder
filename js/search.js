@@ -1,14 +1,17 @@
-import { searchMealsByIngredient } from './meals.js';
+import { getRandomMealId, searchMealsByIngredient } from './meals.js';
 
 const batchSize = 12;
 const form = document.querySelector('.ingredient-form');
 const ingredientInput = document.querySelector('#ingredient');
 const nameFilter = document.querySelector('#recipe-filter');
+const surpriseButton = document.querySelector('#surprise-me');
+const surpriseStatus = document.querySelector('#surprise-status');
 const status = document.querySelector('#search-status');
 const results = document.querySelector('#recipe-results');
 const showMore = document.querySelector('#show-more');
 
 let activeSearch;
+let activeSurprise;
 let meals = [];
 let filteredMeals = [];
 let shownCount = 0;
@@ -16,6 +19,8 @@ let ingredient = '';
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  activeSurprise?.abort();
+  surpriseStatus.textContent = '';
   activeSearch?.abort();
   activeSearch = null;
   meals = [];
@@ -77,6 +82,33 @@ form.addEventListener('submit', async (event) => {
       results.removeAttribute('aria-busy');
       activeSearch = null;
     }
+  }
+});
+
+surpriseButton.addEventListener('click', async () => {
+  if (activeSurprise) {
+    return;
+  }
+
+  const controller = new AbortController();
+  activeSurprise = controller;
+  surpriseButton.setAttribute('aria-disabled', 'true');
+  surpriseStatus.textContent = 'Finding a random recipe…';
+
+  try {
+    const id = await getRandomMealId(controller.signal);
+    if (!controller.signal.aborted) {
+      surpriseStatus.textContent = '';
+      window.location.assign(recipeUrl(id));
+    }
+  } catch {
+    if (!controller.signal.aborted) {
+      surpriseStatus.textContent =
+        'Couldn’t find a random recipe. Please try again.';
+    }
+  } finally {
+    activeSurprise = null;
+    surpriseButton.removeAttribute('aria-disabled');
   }
 });
 
@@ -159,16 +191,24 @@ function createCard(meal) {
   link.className = 'button';
   link.textContent = 'View recipe';
   link.setAttribute('aria-label', `View recipe: ${meal.name}`);
-  const params = new URLSearchParams({ id: meal.id, ingredient });
-  if (nameFilter.value.trim()) {
-    params.set('name', nameFilter.value.trim());
-  }
-  link.href = `./recipe.html?${params}`;
+  link.href = recipeUrl(meal.id);
 
   actions.append(link);
   body.append(title, actions);
   card.append(body);
   return card;
+}
+
+function recipeUrl(id) {
+  const params = new URLSearchParams({ id });
+  if (ingredient) {
+    params.set('ingredient', ingredient);
+    const query = nameFilter.value.trim();
+    if (query) {
+      params.set('name', query);
+    }
+  }
+  return `./recipe.html?${params}`;
 }
 
 function createPhotoPlaceholder() {

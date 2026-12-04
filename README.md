@@ -43,6 +43,8 @@ Search displays twelve results at a time and uses the small thumbnail variant. R
 
 The name filter narrows the ingredient results already loaded, ignoring case. Clearing the filter restores all matches. **Back to results** also restores the name filter when opening a recipe from filtered results.
 
+**Surprise me** uses TheMealDB's random meal endpoint and opens the result in Recipe Details. The button works without an ingredient search. If a search is already active, its ingredient and name filter are available when returning from the recipe.
+
 ## USDA FoodData Central feasibility
 
 ### API checks
