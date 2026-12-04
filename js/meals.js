@@ -1,13 +1,63 @@
-const ingredientEndpoint = 'https://www.themealdb.com/api/json/v1/1/filter.php';
+const mealsEndpoint = 'https://www.themealdb.com/api/json/v1/1/';
 const mealImageOrigin = 'https://www.themealdb.com';
 
 export async function searchMealsByIngredient(ingredient, signal) {
-  const url = new URL(ingredientEndpoint);
+  const url = new URL('filter.php', mealsEndpoint);
   url.searchParams.set(
     'i',
     ingredient.trim().toLowerCase().replace(/\s+/g, '_'),
   );
 
+  const meals = await fetchMeals(url, signal);
+  return meals
+    .filter(
+      (meal) =>
+        /^\d+$/.test(meal?.idMeal) &&
+        typeof meal.strMeal === 'string' &&
+        meal.strMeal.trim(),
+    )
+    .map((meal) => ({
+      id: meal.idMeal,
+      name: meal.strMeal.trim(),
+      thumbnail: getMealImage(meal.strMealThumb, 'small'),
+    }));
+}
+
+export async function getMealDetails(id) {
+  const url = new URL('lookup.php', mealsEndpoint);
+  url.searchParams.set('i', id);
+  const meals = await fetchMeals(url);
+  const meal = meals.find((item) => item?.idMeal === id);
+  if (!meal) {
+    return null;
+  }
+
+  const name = cleanText(meal.strMeal);
+  if (!name) {
+    throw new Error('TheMealDB returned a recipe without a name.');
+  }
+
+  const ingredients = [];
+  // The numbered fields can have gaps. Keep each ingredient with its matching measure.
+  for (let slot = 1; slot <= 20; slot++) {
+    const ingredient = cleanText(meal[`strIngredient${slot}`]);
+    if (ingredient) {
+      ingredients.push({
+        name: ingredient,
+        measure: cleanText(meal[`strMeasure${slot}`]),
+      });
+    }
+  }
+
+  return {
+    name,
+    image: getMealImage(meal.strMealThumb, 'medium'),
+    ingredients,
+    instructions: cleanText(meal.strInstructions),
+  };
+}
+
+async function fetchMeals(url, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) {
     throw new Error(`TheMealDB returned HTTP ${response.status}.`);
@@ -18,24 +68,16 @@ export async function searchMealsByIngredient(ingredient, signal) {
     return [];
   }
   if (!Array.isArray(data?.meals)) {
-    throw new Error('TheMealDB returned an unexpected search response.');
+    throw new Error('TheMealDB returned an unexpected response.');
   }
-
-  return data.meals
-    .filter(
-      (meal) =>
-        /^\d+$/.test(meal?.idMeal) &&
-        typeof meal.strMeal === 'string' &&
-        meal.strMeal.trim(),
-    )
-    .map((meal) => ({
-      id: meal.idMeal,
-      name: meal.strMeal.trim(),
-      thumbnail: getThumbnail(meal.strMealThumb),
-    }));
+  return data.meals;
 }
 
-function getThumbnail(value) {
+function cleanText(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function getMealImage(value, size) {
   if (typeof value !== 'string' || !URL.canParse(value)) {
     return null;
   }
@@ -48,7 +90,7 @@ function getThumbnail(value) {
     return null;
   }
 
-  url.pathname = `${url.pathname}/small`;
+  url.pathname = `${url.pathname}/${size}`;
   url.search = '';
   url.hash = '';
   return url.href;

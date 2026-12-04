@@ -1,6 +1,6 @@
 # MealFinder
 
-MealFinder is an individual BYU–Idaho WDD 330 final project. Search finds recipes by ingredient through TheMealDB. Recipe details, nutrition, and favorites are planned for Week 6.
+MealFinder is an individual BYU–Idaho WDD 330 final project. Search and Recipe Details use TheMealDB to find meals by ingredient and show their ingredient amounts and instructions. Nutrition and favorites are planned for Week 6.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ Keep any future private API key server-side. Vite exposes variables prefixed wit
 
 Ingredient search uses `filter.php?i=egg`. A successful response contains a `meals` array with `idMeal`, `strMeal`, and `strMealThumb` for each card. In the Stage 3 checks, chicken returned 20 records (including Brown Stew Chicken, ID `52940`), egg returned 111 (including Æbleskiver, ID `53120`), and an unknown ingredient returned HTTP 200 with `{"meals":null}`. Counts can change as TheMealDB updates its data.
 
-A separate check of `lookup.php?i=53120` returned a `meals` array with one detailed record, including category, area, instructions, and numbered ingredient and measure fields. The Recipe Details page reads the ID from the URL so that Week 6 can use it to request that record.
+A separate check of `lookup.php?i=53120` returned a `meals` array with one detailed record, including category, area, instructions, and numbered ingredient and measure fields. Recipe Details uses the ID from the URL to load the record. It reads each ingredient with its matching measure and keeps the original search available through **Back to results**.
 
 Search displays twelve results at a time and uses the small thumbnail variant. Recipe photos and search data come from [TheMealDB](https://www.themealdb.com/api.php).
 

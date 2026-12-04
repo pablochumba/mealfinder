@@ -383,7 +383,7 @@ input::placeholder {
   text-decoration: underline;
 }
 
-.back-link span {
+.back-link [aria-hidden] {
   margin-right: 0.15rem;
   font-size: 1.2em;
 }
@@ -394,6 +394,7 @@ input::placeholder {
 
 .recipe-photo {
   grid-area: photo;
+  overflow: clip;
   border-radius: var(--radius);
 }
 
@@ -413,10 +414,6 @@ input::placeholder {
   margin-top: 0.75rem;
 }
 
-.ingredients-heading {
-  margin-bottom: 0.25rem;
-}
-
 .ingredient-row {
   display: flex;
   width: 100%;
@@ -428,21 +425,21 @@ input::placeholder {
   border: 1px solid var(--line);
   border-radius: 0.4rem;
   background: var(--white);
-  color: var(--green);
-  font: inherit;
+  color: var(--charcoal);
   font-weight: 700;
-  text-align: left;
-  cursor: not-allowed;
+  overflow-wrap: anywhere;
 }
 
-.selected-ingredient .ingredient-row {
-  background: var(--soft-green);
+.ingredient-measure {
+  color: var(--muted);
+  text-align: end;
+  font-weight: 400;
 }
 
-.other-ingredients {
+.ingredients-list {
   display: grid;
   gap: 0.55rem;
-  margin: 0;
+  margin: 0.65rem 0 0;
   padding-left: 0;
   list-style: none;
 }
@@ -493,11 +490,11 @@ input::placeholder {
   margin-top: 0.9rem;
 }
 
-.recipe-instructions ol {
+.recipe-steps {
   display: grid;
   gap: 0.6rem;
   margin-block: 0.65rem 0;
-  padding-left: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 42rem) {
@@ -570,21 +567,18 @@ input::placeholder {
 
   .recipe-information {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
     column-gap: 1.5rem;
     margin-top: 0;
   }
 
-  .ingredients-heading,
-  .selected-ingredient,
-  .other-ingredients,
+  .recipe-ingredients,
   .recipe-instructions {
     grid-column: 1;
   }
 
   .nutrition-panel {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 2;
     align-self: start;
   }
 }
